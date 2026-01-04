@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    
+}
+
+:root {
+    --bg-color: #222;
+    --text-color: #fff;
+    --accent-color: #999;
+}
+
+body.light-mode {
+    --bg-color: #f4f4f4;
+    --text-color: #333;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: all 0.7s ease;
+    overflow: hidden;
+    
+}
+
+.wrapper {
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px 5%;
+}
+
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 20px;
+}
+
+.logo { font-weight: 700; font-size: 24px; letter-spacing: 5px; }
+.explore p, .price p { font-size: 10px; color: var(--accent-color); text-transform: uppercase; }
+.model-info span { font-weight: 600; font-size: 18px; }
+
+.menu-icon span {
+    display: block;
+    width: 25px;
+    height: 2px;
+    background: var(--text-color);
+    margin: 5px 0;
+}
+
+
+.viewer-container {
+    flex-grow: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+}
+
+.car-display {
+    width: 80%;
+    text-align: center;
+   
+}
+
+.car-display img {
+    max-width: 100%;
+    height: auto;
+    filter: drop-shadow(0 20px 30px rgba(0,0,0,0.5));
+     transition: 4.5s ease
+}
+
+.nav-btn {
+    background: none;
+    border: none;
+    color: var(--text-color);
+    font-size: 40px;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.2s;
+}
+
+.nav-btn:hover { transform: scale(1.2); }
+
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    padding-bottom: 30px;
+}
+
+.apps img { height: 30px; margin-right: 10px; cursor: pointer; }
+
+.description { width: 40%; font-size: 12px; line-height: 1.6; color: var(--accent-color); text-align: center; }
+
+.controls { display: flex; align-items: center; gap: 30px; }
+.toggle-group span { margin: 0 10px; cursor: pointer; font-size: 14px; opacity: 0.5; }
+.toggle-group span.active { opacity: 1; border-bottom: 2px solid var(--text-color); }
+
+.dark-mode-toggle { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.toggle-circle { width: 40px; height: 20px; background: #444; border-radius: 20px; position: relative; }
+.toggle-circle::before { content: ''; position: absolute; width: 16px; height: 16px; background: #fff; border-radius: 50%; top: 2px; left: 2px; transition: 0.3s; }
+
+body.light-mode .toggle-circle::before { left: 22px; }
+
+/* Responsive Dizayn edirem */
+@media (max-width: 768px) {
+    header { flex-wrap: wrap; gap: 20px; }
+    footer { flex-direction: column; align-items: center; gap: 20px; }
+    .description { width: 100%; }
+    .car-display { width: 100%; }
+}
